@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: frosty-swanson-2d8b1a4288-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-074f6f-coll-cf4b638092394fe9ab2abeced8cd0a4a/ # e.g. /infallible-naveen-... frosty-swanson-2d8b1a4288/
+  scaleTargetRef:
+    name: frosty-swanson-2d8b1a4288-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: frosty-swanson-2d8b1a4288-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
